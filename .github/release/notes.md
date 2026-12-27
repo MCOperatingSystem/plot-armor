@@ -1,4 +1,4 @@
-Give players plot armor with `/plotarmor give <player>`: when they're about to die, they get lucky. Fire goes out, a deadly fall leaves half a heart, and so on. Each kind of luck works once a minute, so they can still die. Mobs also notice them less, miss more and spawn less around them.
+Give players plot armor with `/plotarmor give <player>`: they just get lucky. Mobs notice them less, miss more and spawn less around them, fire goes out sooner, drops are a bit better, and holding right click with a water bucket while looking down clutches any fall. They can still die.
 
 Goes in the server's `mods` folder, players join with a normal game. It also works in singleplayer.
 

@@ -3,7 +3,7 @@
 	"id": "plotarmor",
 	"version": "${version}",
 	"name": "Plot Armor",
-	"description": "Give players plot armor: when they are about to die, they get lucky, and mobs bother them less. It does not make them immortal.",
+	"description": "Give players plot armor: they just get lucky. They can still die.",
 	"authors": ["Kinggregv2"],
 	"contact": {
 		"sources": "https://github.com/MCOperatingSystem/plot-armor"

@@ -12,16 +12,12 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.UUID;
 
-/** plot-armor.json in the world's folder: who has plot armor in this world, and the settings. */
+/** plot-armor.json in the world's folder: who has plot armor in this world. */
 public final class PlotArmorData {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static PlotArmorData instance = new PlotArmorData();
 	private static Path file;
 
-	/** How long the same kind of luck takes to come back. */
-	public int cooldownSeconds = 60;
-	/** Tells the player what just saved them. Off: it looks like ordinary luck. */
-	public boolean messages = false;
 	/** UUID to name (the name is only for reading). */
 	public Map<String, String> players = new TreeMap<>();
 

@@ -130,8 +130,8 @@ public final class SmokeTest implements ModInitializer {
 			t.command(null, "plotarmor give seen");
 		});
 		t.step(100, s -> {
-			// a zombie notices players within 35 blocks
-			both("seen", p -> t.command(null, "summon zombie " + (p.getX() + 25) + " -60 " + p.getZ()));
+			// a zombie notices players within 35 blocks; without data of its own a summoned one can randomly see much further
+			both("seen", p -> t.command(null, "summon zombie " + (p.getX() + 25) + " -60 " + p.getZ() + " {PersistenceRequired:1b}"));
 		});
 		t.step(80, s -> {
 			t.check(zombie("xseen").getTarget() == get("xseen"), "the zombie should have noticed xseen");

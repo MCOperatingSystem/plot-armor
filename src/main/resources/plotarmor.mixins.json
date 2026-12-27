@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "net.kinggregv.plotarmor.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"LivingEntityMixin",
+		"NaturalSpawnerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

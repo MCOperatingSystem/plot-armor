@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "plotarmor",
+	"version": "${version}",
+	"name": "Plot Armor",
+	"description": "Give players plot armor: when they are about to die, they get lucky, and mobs bother them less. It does not make them immortal.",
+	"authors": ["Kinggregv2"],
+	"contact": {
+		"sources": "https://github.com/MCOperatingSystem/plot-armor"
+	},
+	"license": "GPL-3.0-or-later",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["net.kinggregv.plotarmor.PlotArmor"]
+	},
+	"mixins": ["plotarmor.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft}",
+		"java": ">=${java}",
+		"fabric-api": "*"
+	}
+}

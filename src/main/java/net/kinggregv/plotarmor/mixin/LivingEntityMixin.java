@@ -1,7 +1,7 @@
 package net.kinggregv.plotarmor.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import net.kinggregv.plotarmor.Mobs;
+import net.kinggregv.plotarmor.Luck;
 import net.kinggregv.plotarmor.PlotArmorData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -13,6 +13,6 @@ import org.spongepowered.asm.mixin.injection.At;
 abstract class LivingEntityMixin {
 	@ModifyReturnValue(method = "getVisibilityPercent", at = @At("RETURN"))
 	private double plotarmor$harderToNotice(double visibility) {
-		return (Object) this instanceof ServerPlayer player && PlotArmorData.get().has(player.getUUID()) ? visibility * Mobs.VISIBILITY : visibility;
+		return (Object) this instanceof ServerPlayer player && PlotArmorData.get().has(player.getUUID()) ? visibility * Luck.VISIBILITY : visibility;
 	}
 }

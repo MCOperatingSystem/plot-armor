@@ -12,16 +12,10 @@ import java.util.stream.Collectors;
 
 //? if >=26.4 {
 /*import net.minecraft.commands.CommandPermissionLevels;
-import net.minecraft.commands.arguments.IntegerArgument;
-*///?} else {
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-//?}
+*///?}
 
-/** /plotarmor (operators): gives and takes plot armor, and changes the settings. */
+/** /plotarmor (operators): gives and takes plot armor. */
 final class PlotArmorCommand {
-	/** Any shorter and a player would hardly be able to die. */
-	private static final int MIN_COOLDOWN = 5;
-
 	private PlotArmorCommand() {
 	}
 
@@ -36,18 +30,7 @@ final class PlotArmorCommand {
 				.then(Commands.literal("give").then(Commands.argument("players", GameProfileArgument.gameProfile())
 						.executes(c -> give(c.getSource(), GameProfileArgument.getGameProfiles(c, "players")))))
 				.then(Commands.literal("take").then(Commands.argument("players", GameProfileArgument.gameProfile())
-						.executes(c -> take(c.getSource(), GameProfileArgument.getGameProfiles(c, "players")))))
-				.then(Commands.literal("cooldown").then(
-						//? if >=26.4 {
-						/*Commands.argument("seconds", IntegerArgument.integer(MIN_COOLDOWN)).executes(c ->
-								cooldown(c.getSource(), IntegerArgument.getInteger(c, "seconds")))))
-						*///?} else {
-						Commands.argument("seconds", IntegerArgumentType.integer(MIN_COOLDOWN)).executes(c ->
-								cooldown(c.getSource(), IntegerArgumentType.getInteger(c, "seconds")))))
-						//?}
-				.then(Commands.literal("messages")
-						.then(Commands.literal("on").executes(c -> messages(c.getSource(), true)))
-						.then(Commands.literal("off").executes(c -> messages(c.getSource(), false)))));
+						.executes(c -> take(c.getSource(), GameProfileArgument.getGameProfiles(c, "players"))))));
 	}
 
 	private static int give(CommandSourceStack source, Collection<NameAndId> who) {
@@ -68,23 +51,10 @@ final class PlotArmorCommand {
 		return say(source, names(had) + " no longer " + (had.size() == 1 ? "has" : "have") + " plot armor", had.size());
 	}
 
-	private static int cooldown(CommandSourceStack source, int seconds) {
-		PlotArmorData.get().cooldownSeconds = seconds;
-		PlotArmorData.get().save();
-		return say(source, "Each kind of luck now comes back after " + seconds + " seconds", 1);
-	}
-
-	private static int messages(CommandSourceStack source, boolean on) {
-		PlotArmorData.get().messages = on;
-		PlotArmorData.get().save();
-		return say(source, on ? "Players are now told when plot armor saves them" : "Players are no longer told when plot armor saves them", 1);
-	}
-
 	private static int show(CommandSourceStack source) {
 		PlotArmorData data = PlotArmorData.get();
 		String who = data.players.isEmpty() ? "nobody, use /plotarmor give <player>" : String.join(", ", data.players.values());
-		source.sendSuccess(() -> Component.literal("Plot armor: " + who + "\nEach kind of luck comes back after " + data.cooldownSeconds
-				+ " seconds, messages are " + (data.messages ? "on" : "off")), false);
+		source.sendSuccess(() -> Component.literal("Plot armor: " + who ), false);
 		return data.players.size();
 	}
 

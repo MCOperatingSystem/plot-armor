@@ -17,16 +17,33 @@ val smoketest: SourceSet = sourceSets.create("smoketest") {
     runtimeClasspath += sourceSets["main"].output + sourceSets["main"].runtimeClasspath
 }
 
+// The clutch check with a real game (clutchtest.sh). Never part of the released jar.
+val gametest: SourceSet = sourceSets.create("gametest")
+
 loom {
-    // the mod has no client code (in singleplayer it runs in the built-in server), so build against the dedicated server
-    serverOnlyMinecraftJar()
+    // the mod has no client code (in singleplayer it runs in the built-in server); this keeps it that way
+    splitEnvironmentSourceSets()
+}
+
+gametest.compileClasspath += sourceSets["client"].compileClasspath + sourceSets["main"].output
+gametest.runtimeClasspath += sourceSets["client"].runtimeClasspath + sourceSets["main"].output
+
+loom {
     mods {
         register("plotarmor") { sourceSet(sourceSets["main"]) }
         register("plotarmor_smoketest") { sourceSet(smoketest) }
+        register("plotarmor_gametest") { sourceSet(gametest) }
+    }
+    runs {
+        create("gametest") {
+            inherit(getByName("client"))
+            source(gametest)
+            vmArg("-Dfabric.client.gametest")
+        }
     }
     runConfigs.all {
-        runDir = "../../run/$mc"
-        if (providers.gradleProperty("smoketest").isPresent) {
+        runDir = if (name == "gametest") "../../run/gametest-$mc" else "../../run/$mc"
+        if (name != "gametest" && providers.gradleProperty("smoketest").isPresent) {
             source(smoketest)
         }
     }

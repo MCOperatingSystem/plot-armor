@@ -170,11 +170,11 @@ public final class Clutch {
 			hands.placed = pos.immutable();
 			hands.placedState = state;
 			hands.falls = falls;
-			//? if >=26.4 {
-			/*player.swing(hand, item.getDefaultInstance().getInteractAnimation(), true);
-			*///?} else {
-			player.swing(hand, true);
-			//?}
+			//? if >=26.3 {
+			player.swing(hand, item.getDefaultInstance().getInteractAnimation(), true);
+			//?} else {
+			/*player.swing(hand, true);
+			*///?}
 			return;
 		}
 	}

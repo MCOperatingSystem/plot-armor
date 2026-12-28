@@ -20,6 +20,7 @@ public final class ClutchTest implements FabricClientGameTest {
 	private ClientGameTestContext ctx;
 	private TestServerContext server;
 	private int x;
+	private float health = 20;
 
 	@Override
 	public void runTest(ClientGameTestContext ctx) {
@@ -46,7 +47,7 @@ public final class ClutchTest implements FabricClientGameTest {
 				lag = ms;
 				String with = " with " + ms + " ms lag";
 				// different heights reach the ground at different points of a tick
-				for (int height : new int[]{5, 10, 23, 37, 60, 61, 62, 100, 180}) {
+				for (int height : new int[]{24, 29, 37, 48, 60, 61, 62, 100, 180}) {
 					check(fall("water_bucket", height, 90, true) == 20, "water from " + height + with + " left " + health());
 					check(holds("bucket"), "picked the water up again in the same click" + with);
 				}
@@ -63,6 +64,17 @@ public final class ClutchTest implements FabricClientGameTest {
 				check(hay > 10 && hay < 20, "hay" + with + " left " + hay);
 			}
 			lag = 0;
+			health = 5;
+			check(fall("water_bucket", 9, 90, true) == 5, "a short fall that would kill");
+			check(holds("bucket"), "picked the water up again after a short fall");
+			health = 20;
+			int hurt = 0;
+			boolean refilled = false;
+			for (int height = 10; height < 22; height += 2) {
+				if (fall("water_bucket", height, 90, true) < 20) hurt++;
+				refilled |= holds("water_bucket");
+			}
+			check(hurt > 0 && refilled, "helped with falls that don't kill: " + hurt + " hurt, " + refilled);
 			check(fall("water_bucket", 60, 90, false) <= 0, "clutched without holding right click");
 			check(fall("water_bucket", 60, 0, true) <= 0, "clutched while looking ahead");
 			check(fall("dirt", 60, 90, true) <= 0, "clutched with dirt");
@@ -81,7 +93,7 @@ public final class ClutchTest implements FabricClientGameTest {
 			ctx.waitTicks(70);
 		}
 		server.runCommand("clear @a");
-		server.runCommand("effect give @a instant_health 1 10");
+		server.runOnServer(s -> player(s).setHealth(health));
 		server.runCommand("item replace entity @a weapon.mainhand with " + item);
 		server.runCommand("tp @a " + x + ".5 " + (-60 + height) + " 0.5 0 " + pitch);
 		ctx.waitTicks(2);

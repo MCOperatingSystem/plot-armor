@@ -4,9 +4,9 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"FallMixin",
+		"LivingEntityAccess",
 		"LivingEntityMixin",
 		"NaturalSpawnerMixin",
-		"PlayerMixin",
 		"ServerGamePacketListenerImplMixin",
 		"ServerPlayerGameModeMixin"
 	],

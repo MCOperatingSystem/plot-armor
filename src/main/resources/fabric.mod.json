@@ -3,7 +3,7 @@
 	"id": "plotarmor",
 	"version": "${version}",
 	"name": "Plot Armor",
-	"description": "Give players plot armor: they just get lucky. They can still die.",
+	"description": "Give players plot armor: when they're about to die, they get lucky. They can still die.",
 	"authors": ["Kinggregv2"],
 	"contact": {
 		"sources": "https://github.com/MCOperatingSystem/plot-armor"

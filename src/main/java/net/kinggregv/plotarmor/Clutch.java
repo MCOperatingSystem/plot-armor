@@ -24,7 +24,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Easy clutches: a falling player who looks down and holds right click with a water bucket (or something else that
+ * Easy clutches: a player in a deadly fall who looks down and holds right click with a water bucket (or something else that
  * breaks a fall) places it at the right moment, and doesn't pick the water up again until they click anew.
  */
 public final class Clutch {
@@ -47,8 +47,8 @@ public final class Clutch {
 		/** Ticks of the player's own game, so lag doesn't matter. */
 		int tick;
 		int lastUse = -1000;
-		/** This click began with a full bucket. */
-		boolean fullBucket;
+		/** This click placed water to survive a fall, so it doesn't take it back. */
+		boolean keepWater;
 		/** What was placed for the fall going on now. */
 		BlockPos placed;
 		BlockState placedState;
@@ -86,12 +86,27 @@ public final class Clutch {
 		int since = hands.tick - hands.lastUse;
 		hands.lastUse = hands.tick;
 		// 0: one click can try the block first and then the item
-		if (since != 0 && since != REPEAT_TICKS) hands.fullBucket = false;
-		if (isFullBucket(stack)) hands.fullBucket = true;
-		if (!stack.is(Items.BUCKET) || !hands.fullBucket) return true;
+		if (since != 0 && since != REPEAT_TICKS) hands.keepWater = false;
+		if (isFullBucket(stack) && player.fallDistance > 0) {
+			// the game may place it by itself with this use
+			BlockHitResult hit = lookAt(player, player.blockInteractionRange());
+			if (hit.getType() == HitResult.Type.BLOCK && Luck.fallKills(player, fall(player, hit.getLocation().y))) hands.keepWater = true;
+		}
+		if (!stack.is(Items.BUCKET) || !hands.keepWater) return true;
 		// their game already shows it full
 		player.containerMenu.sendAllDataToRemote();
 		return false;
+	}
+
+	private static BlockHitResult lookAt(ServerPlayer player, double reach) {
+		Vec3 eyes = player.getEyePosition();
+		return player.level().clip(new ClipContext(eyes, eyes.add(player.getLookAngle().scale(reach)),
+				ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+	}
+
+	/** How far they'll have fallen once they land at this height. */
+	private static double fall(ServerPlayer player, double ground) {
+		return player.fallDistance + Math.max(0, player.getY() - ground);
 	}
 
 	private static boolean isFullBucket(ItemStack stack) {
@@ -139,10 +154,10 @@ public final class Clutch {
 		boolean water = stack.is(Items.WATER_BUCKET) || stack.getItem() instanceof MobBucketItem;
 		// solid blocks can't be placed once the player stands there, so they get the reach of where the player is a tick later
 		double reach = player.blockInteractionRange() + (water ? 0 : -movement.y + 0.1);
-		Vec3 eyes = player.getEyePosition();
-		BlockHitResult hit = level.clip(new ClipContext(eyes, eyes.add(player.getLookAngle().scale(reach)),
-				ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+		BlockHitResult hit = lookAt(player, reach);
 		if (hit.getType() != HitResult.Type.BLOCK || !level.mayInteract(player, hit.getBlockPos())) return;
+		// only falls they wouldn't survive; the game hasn't added this last movement to the fall yet
+		if (!Luck.fallKills(player, fall(player, hit.getLocation().y) - movement.y)) return;
 		BlockPos beside = hit.getBlockPos().relative(hit.getDirection());
 
 		// it has to be where the player lands
@@ -170,6 +185,7 @@ public final class Clutch {
 			hands.placed = pos.immutable();
 			hands.placedState = state;
 			hands.falls = falls;
+			hands.keepWater = true;
 			//? if >=26.3 {
 			player.swing(hand, item.getDefaultInstance().getInteractAnimation(), true);
 			//?} else {

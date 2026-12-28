@@ -1,18 +1,18 @@
 # Plot Armor
 
-Give players plot armor: they just get lucky. It looks like ordinary luck, and they can still die.
+Give players plot armor: when they're about to die, they get lucky. It looks like ordinary luck, and
+they can still die.
 
 Fabric mod for Minecraft 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 and 26.4. Requires Fabric API.
 On a server only the server needs it. It also works in singleplayer (with cheats on).
 
-- Mobs notice them from half as far away, and a third of mob attacks miss (half when they're down to three
-  hearts). Explosions don't miss.
-- Only a quarter of the usual hostile mobs spawn within 64 blocks of them, so their mob farms are slower
-  too. Spawners aren't affected.
-- When they're on fire it goes out sooner, especially at low health.
-- Mobs they kill and ores they mine drop one more a quarter of the time. Fishing and some chests are a bit
-  better.
-- Clutches are easy: looking down and holding right click while falling places a water bucket at the right
+Nothing changes until they're about to die: at three hearts or less, or when the next hit or fall would kill them.
+
+- Half of mob attacks miss. Explosions don't.
+- When they're on fire it soon goes out.
+- At three hearts or less, mobs notice them from half as far away, and only a quarter of the usual hostile
+  mobs spawn within 64 blocks of them. Spawners aren't affected.
+- Deadly falls are easy to clutch: looking down and holding right click places a water bucket at the right
   moment, and the same click doesn't pick it up again. This also works with fish buckets, powder snow, slime,
   hay and honey blocks, cobwebs, scaffolding, twisting vines and sweet berries.
 
